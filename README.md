@@ -10,12 +10,18 @@ Esta versión corrige la selección de MusicIA-Radio en **Audio > Suena · Fuent
 
 | Archivo | Uso | Descarga |
 |---|---|---|
-| Instalador Windows x64 | Instalar o actualizar IrradIA. | [Descargar instalador](https://raw.githubusercontent.com/ABADINO2025/IrradIA-Descargas/main/descargas/v1.1.10/Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe) |
-| Versión portable | Usar IrradIA sin el instalador. | [Descargar portable](https://raw.githubusercontent.com/ABADINO2025/IrradIA-Descargas/main/descargas/v1.1.10/IrradIA-1.1.10-Portable-Windows-x64.zip) |
-| Paquete de actualización | Entregar al actualizador de IrradIA; no es un instalador. | [Descargar actualización](https://raw.githubusercontent.com/ABADINO2025/IrradIA-Descargas/main/descargas/v1.1.10/IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip) |
-| Sumas SHA-256 | Verificar la integridad de los tres archivos. | [Descargar SHA256SUMS.txt](https://raw.githubusercontent.com/ABADINO2025/IrradIA-Descargas/main/descargas/v1.1.10/SHA256SUMS.txt) |
+| Instalador Windows x64 | Instalar o actualizar IrradIA. | [Descargar instalador](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe) |
+| Versión portable | Usar IrradIA sin el instalador. | [Descargar portable](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/IrradIA-1.1.10-Portable-Windows-x64.zip) |
+| Paquete de actualización | Entregar al actualizador de IrradIA; no es un instalador. | [Descargar actualización](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip) |
+| Sumas SHA-256 | Verificar la integridad de los tres archivos. | [Descargar SHA256SUMS.txt](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/SHA256SUMS.txt) |
+
+[**Última versión disponible**](https://github.com/ABADINO2025/IrradIA-Descargas/releases/latest) · [Todas las versiones](https://github.com/ABADINO2025/IrradIA-Descargas/releases)
 
 No se necesita iniciar sesión en GitHub para descargar los archivos públicos.
+
+## Publicación de nuevas versiones
+
+Las nuevas versiones que se incorporen con sus tres binarios y el archivo SHA256SUMS.txt bajo `descargas/vX.Y.Z/` se verifican y publican automáticamente en Releases. Las etiquetas apuntan a un commit que contiene únicamente documentación del portal; los enlaces automáticos de GitHub a ZIP/TAR de fuentes no contienen el proyecto de desarrollo.
 
 ## Sobre IrradIA
 
