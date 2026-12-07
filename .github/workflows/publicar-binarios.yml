@@ -1,44 +1,56 @@
-name: Publicar binarios IrradIA
+name: Migrar descargas IrradIA
 
 on:
   push:
-    branches: [release-staging]
+    branches: [migracion-descargas, retirar-release]
 
 permissions:
   contents: write
 
 jobs:
-  publicar:
+  migrar:
+    if: github.ref == 'refs/heads/migracion-descargas'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Reconstruir y verificar archivos
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p release
-          for spec in             'installer Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe'             'portable IrradIA-1.1.10-Portable-Windows-x64.zip'             'update IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip'; do
-            read -r key filename <<< "$spec"
-            mapfile -t parts < <(find ".release-parts/$key" -maxdepth 1 -type f -name 'part-*' | sort)
-            test "${#parts[@]}" -gt 0
-            cat "${parts[@]}" > "release/$filename"
-          done
-          (cd release && sha256sum -c ../SHA256SUMS.txt)
-      - name: Adjuntar a la versión pública
+        with:
+          ref: main
+      - name: Descargar y verificar binarios existentes
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          tag="$(cat .release-parts/tag.txt)"
-          test "$tag" = "v1.1.10"
-          gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null
-          gh release upload "$tag" release/*.exe release/*.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
-          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets
+          mkdir -p descargas/v1.1.10
+          gh release download v1.1.10 --repo "$GITHUB_REPOSITORY" --dir descargas/v1.1.10
+          (cd descargas/v1.1.10 && sha256sum -c SHA256SUMS.txt)
+      - name: Publicar descargas directas
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'IrradIA Publicaciones'
+          git config user.email 'actions@users.noreply.github.com'
+          git add descargas/v1.1.10
+          git commit -m 'Publicar binarios IrradIA 1.1.10 como descargas directas'
+          git push origin HEAD:main
       - name: Retirar rama temporal
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
-        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/release-staging"
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/migracion-descargas"
+
+  retirar:
+    if: github.ref == 'refs/heads/retirar-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retirar Release y etiqueta automática de fuentes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release delete v1.1.10 --yes --cleanup-tag --repo "$GITHUB_REPOSITORY"
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/retirar-release"
