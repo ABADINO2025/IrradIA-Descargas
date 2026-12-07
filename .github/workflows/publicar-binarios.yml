@@ -1,0 +1,44 @@
+name: Publicar binarios IrradIA
+
+on:
+  push:
+    branches: [release-staging]
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruir y verificar archivos
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          for spec in             'installer Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe'             'portable IrradIA-1.1.10-Portable-Windows-x64.zip'             'update IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip'; do
+            read -r key filename <<< "$spec"
+            mapfile -t parts < <(find ".release-parts/$key" -maxdepth 1 -type f -name 'part-*' | sort)
+            test "${#parts[@]}" -gt 0
+            cat "${parts[@]}" > "release/$filename"
+          done
+          (cd release && sha256sum -c ../SHA256SUMS.txt)
+      - name: Adjuntar a la versión pública
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$(cat .release-parts/tag.txt)"
+          test "$tag" = "v1.1.10"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null
+          gh release upload "$tag" release/*.exe release/*.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets
+      - name: Retirar rama temporal
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/release-staging"
