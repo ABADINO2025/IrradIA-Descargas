@@ -10,10 +10,10 @@ Esta versión corrige la selección de MusicIA-Radio en **Audio > Suena · Fuent
 
 | Archivo | Uso | Descarga |
 |---|---|---|
-| `Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe` | Instalar o actualizar IrradIA en Windows x64. | [Ver versión 1.1.10](https://github.com/ABADINO2025/IrradIA-Descargas/releases/tag/v1.1.10) |
-| `IrradIA-1.1.10-Portable-Windows-x64.zip` | Usar la versión portable. | [Ver versión 1.1.10](https://github.com/ABADINO2025/IrradIA-Descargas/releases/tag/v1.1.10) |
-| `IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip` | Entregar el paquete al actualizador de IrradIA. No es un instalador. | [Ver versión 1.1.10](https://github.com/ABADINO2025/IrradIA-Descargas/releases/tag/v1.1.10) |
-| `SHA256SUMS.txt` | Comprobar la integridad de los tres archivos. | [Descargar sumas SHA-256](https://raw.githubusercontent.com/ABADINO2025/IrradIA-Descargas/main/SHA256SUMS.txt) |
+| `Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe` | Instalar o actualizar IrradIA en Windows x64. | [Descargar instalador](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe) |
+| `IrradIA-1.1.10-Portable-Windows-x64.zip` | Usar la versión portable. | [Descargar portable](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/IrradIA-1.1.10-Portable-Windows-x64.zip) |
+| `IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip` | Entregar el paquete al actualizador de IrradIA. No es un instalador. | [Descargar actualización](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip) |
+| `SHA256SUMS.txt` | Comprobar la integridad de los tres archivos. | [Descargar sumas SHA-256](https://github.com/ABADINO2025/IrradIA-Descargas/releases/download/v1.1.10/SHA256SUMS.txt) |
 
 [**Última versión disponible**](https://github.com/ABADINO2025/IrradIA-Descargas/releases/latest) · [Todas las versiones](https://github.com/ABADINO2025/IrradIA-Descargas/releases)
 
