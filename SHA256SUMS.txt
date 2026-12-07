@@ -1,0 +1,3 @@
+30cc83e3e28e86bd1387f8e1944182edf8a3670bc6af1950351ce36b64a78a06  Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe
+08cf47f154bc4060e4a42b6cf0b900e8417c84e212a5a0c25da5906769f87804  IrradIA-1.1.10-Portable-Windows-x64.zip
+0e9f68c3ae6860bcc53accf174c127b26f118de243c20d776a59165651bcab49  IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip
