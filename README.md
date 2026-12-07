@@ -1,18 +1,26 @@
 # IrradIA · Descargas oficiales
 
-Repositorio público de distribución de IrradIA.
+Software de transmisión y operación de radio para Windows de 64 bits.
 
 ## Descargar IrradIA
 
-Las versiones oficiales se publicarán en la sección **Releases**.
+**Versión 1.1.10 · 7 de diciembre de 2026**
 
-- [Última versión disponible](https://github.com/ABADINO2025/IrradIA-Descargas/releases/latest)
-- [Todas las versiones](https://github.com/ABADINO2025/IrradIA-Descargas/releases)
+Esta versión corrige la selección de MusicIA-Radio en **Audio > Suena · Fuente** y evita que una instalación anterior de ZaraRadio vuelva a quedar seleccionada.
 
-No se necesita iniciar sesión en GitHub para descargar los archivos públicos publicados.
+| Archivo | Uso | Descarga |
+|---|---|---|
+| `Instalador-IrradIA-1.1.10-Monitores-14-Windows-x64.exe` | Instalar o actualizar IrradIA en Windows x64. | [Ver versión 1.1.10](https://github.com/ABADINO2025/IrradIA-Descargas/releases/tag/v1.1.10) |
+| `IrradIA-1.1.10-Portable-Windows-x64.zip` | Usar la versión portable. | [Ver versión 1.1.10](https://github.com/ABADINO2025/IrradIA-Descargas/releases/tag/v1.1.10) |
+| `IrradIA-1.1.10-Paquete-Actualizacion-Windows-x64.zip` | Entregar el paquete al actualizador de IrradIA. No es un instalador. | [Ver versión 1.1.10](https://github.com/ABADINO2025/IrradIA-Descargas/releases/tag/v1.1.10) |
+| `SHA256SUMS.txt` | Comprobar la integridad de los tres archivos. | [Descargar sumas SHA-256](https://raw.githubusercontent.com/ABADINO2025/IrradIA-Descargas/main/SHA256SUMS.txt) |
 
-## Distribución
+[**Última versión disponible**](https://github.com/ABADINO2025/IrradIA-Descargas/releases/latest) · [Todas las versiones](https://github.com/ABADINO2025/IrradIA-Descargas/releases)
 
-Este repositorio está reservado para instaladores, ejecutables compilados, documentación de usuario y archivos de verificación SHA-256. No contiene el código fuente de IrradIA, claves API ni configuraciones privadas.
+Los archivos públicos se descargan desde **Assets** de cada versión, sin iniciar sesión en GitHub.
+
+## Sobre IrradIA
+
+Este repositorio se utiliza para distribuir versiones compiladas, documentación y sumas de verificación. El proyecto fuente completo, las claves API y las configuraciones privadas no se publican aquí. Los paquetes portables y de actualización contienen componentes auxiliares necesarios para ejecutar el programa.
 
 [Streaming Internacional](https://streaminginternacional.com/)
